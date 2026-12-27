@@ -84,7 +84,7 @@ color: #19A3F5;
 /* Other projects: cards */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 14px;
   margin-bottom: 2.5em;
 }
@@ -109,6 +109,7 @@ a.card:hover, a.card:focus-visible {
   transform: translateY(-3px);
 }
 
+a.card.card-podcast { --accent: #6bbba6; }
 a.card.card-chowka { --accent: #ff7c51; }
 a.card.card-dpdp { --accent: #f2b14d; }
 a.card.card-invite { --accent: #4ab1f1; }
