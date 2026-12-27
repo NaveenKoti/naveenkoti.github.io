@@ -81,6 +81,45 @@ a.contact:hover, a.contact:focus
 color: #19A3F5;
 }
 
+/* Other projects: accordion (one open at a time via name="projects") */
+.project {
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.project summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6em 0;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 34px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.project summary::-webkit-details-marker {
+  display: none;
+}
+
+.project summary::after {
+  content: "+";
+  font-weight: 300;
+  font-size: 28px;
+  color: #6bbba6;
+}
+
+.project[open] summary::after {
+  content: "–";
+}
+
+.project p {
+  margin: 0 0 0.8em;
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 30px;
+}
+
 .text-tag {
   font-size: larger;
   background-color: #6bbba6;
