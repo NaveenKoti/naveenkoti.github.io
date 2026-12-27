@@ -73,9 +73,15 @@
     </div>
     <div class="row projects">
       <div class="column">
-        <p><strong>Projects</strong></p>
+        <div class="projects-head">
+          <p><strong>Projects</strong></p>
+          <div class="carousel-nav">
+            <button type="button" class="carousel-btn" data-dir="-1" aria-label="Previous projects">←</button>
+            <button type="button" class="carousel-btn" data-dir="1" aria-label="Next projects">→</button>
+          </div>
+        </div>
 
-        <div class="cards">
+        <div class="cards" tabindex="0" role="region" aria-label="Projects">
           <a class="card card-podcast" href="https://naveenkoti.github.io/courtroom-chronicles/">
             <span class="card-label">AI-created podcast</span>
             <span class="card-name">Courtroom Chronicles</span>
@@ -109,6 +115,26 @@
       </div>
     </div>
 
+  <script>
+    (function () {
+      var track = document.querySelector('.cards');
+      var btns = document.querySelectorAll('.carousel-btn');
+      function update() {
+        var max = track.scrollWidth - track.clientWidth;
+        btns[0].disabled = track.scrollLeft <= 2;
+        btns[1].disabled = track.scrollLeft >= max - 2;
+      }
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var step = track.querySelector('.card').offsetWidth + 14;
+          track.scrollBy({ left: step * Number(btn.dataset.dir), behavior: 'smooth' });
+        });
+      });
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
 </body>
 
 </html>

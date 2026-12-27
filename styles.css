@@ -82,11 +82,64 @@ color: #19A3F5;
 }
 
 /* Other projects: cards */
+.projects-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.projects-head p {
+  margin: 0;
+}
+
+.carousel-nav {
+  display: flex;
+  gap: 8px;
+}
+
+button.carousel-btn {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #333;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 18px;
+  line-height: 34px;
+}
+
+button.carousel-btn:hover, button.carousel-btn:focus {
+  border-color: #6bbba6;
+  background: #202020;
+}
+
+button.carousel-btn:disabled, button.carousel-btn:disabled:hover {
+  opacity: .3;
+  cursor: default;
+  border-color: #333;
+  background: transparent;
+}
+
 .cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  display: flex;
   gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-top: 4px;
   margin-bottom: 2.5em;
+}
+
+.cards::-webkit-scrollbar {
+  display: none;
+}
+
+.cards .card {
+  flex: 0 0 min(300px, 82%);
+  scroll-snap-align: start;
 }
 
 a.card:link, a.card:visited {
