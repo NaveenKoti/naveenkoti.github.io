@@ -71,6 +71,16 @@ a.linkedin:hover, a.linkedin:focus
 color: #086498;
 }
 
+a.invite
+{
+color: #8a2a3f;
+}
+
+a.invite:hover, a.invite:focus
+{
+color: #6e1f2f;
+}
+
 a.contact
 {
 color: #50BCFC;
